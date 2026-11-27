@@ -1,0 +1,12 @@
+# Experiment 001 — baseline after restructure
+# Question: does the price-only signal survive PIT membership + excess-return
+# target + honest evaluation (IC IR, IC by year)?
+universe: sp500_pit_wikipedia
+period: 2015-01-01 .. 2026-07-17
+horizon_days: 5
+target: excess_return_vs_equal_weight_market
+features:
+  families: [momentum, reversal, volatility, liquidity]
+model: lightgbm_regressor
+validation: walk_forward_purged (train >= 504d, test 63d, embargo = horizon)
+portfolio: rank top/bottom 10%, equal weight, 10 bps per unit turnover
